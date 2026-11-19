@@ -1,202 +1,203 @@
-<!-- DiveDoc Bluewater Academy — GitHub Pages Starter with Subpages and Language Toggle (Updated German Page Titles) -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DiveDoc Bluewater Academy</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <meta name="description" content="Persönliches Training für Freitauchen, Gerätetauchen und Blauwassersegeln im Mittelmeer.">
+  <title>DiveDoc Bluewater Academy — Training for the blue</title>
   <style>
-    body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f4f7f9; color:#0b3c5d; }
-    header { background: linear-gradient(rgba(11,60,93,0.75), rgba(11,60,93,0.75)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover no-repeat; color:white; text-align:center; padding:120px 20px; }
-    nav { background:#0b3c5d; padding:12px; text-align:center; }
-    nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
-    .language-toggle { margin-left: 20px; font-weight: normal; cursor:pointer; color:#06b6d4; }
-    .container { max-width:1100px; margin:auto; padding:40px 20px; }
-    .cards { display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:25px; }
-    .card { background:white; border-radius:12px; padding:20px; box-shadow:0 10px 25px rgba(0,0,0,0.08); }
-    .card h3 { margin-top:0; }
-    .btn { display:inline-block; margin-top:15px; padding:10px 14px; background:#0b3c5d; color:white; text-decoration:none; border-radius:6px; }
-    footer { text-align:center; padding:30px; color:#567; }
-    .hidden { display:none; }
-    header { position:relative; overflow:hidden; }
-.hero-slide {
-  position:absolute;
-  width:100%;
-  height:100%;
-  padding:10px 10px;
-  text-align:center;
-  color:white;
-  background-size:cover;
-  background-position:center;
-  opacity:0;
-  transition:opacity 1s ease;
-}
-
-.hero-slide.active { opacity:1; position:relative; }
-
-.arrow {
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  font-size:36px;
-  background:rgba(0,0,0,0.3);
-  border:none;
-  color:white;
-  cursor:pointer;
-  padding:8px 12px;
-}
-
-.left { left:10px; }
-.right { right:10px; }
-
-.dots {
-  position:absolute;
-  bottom:20px;
-  width:100%;
-  text-align:center;
-}
-
-.dots span {
-  display:inline-block;
-  width:12px;
-  height:12px;
-  background:white;
-  border-radius:50%;
-  margin:0 6px;
-  cursor:pointer;
-  opacity:0.6;
-}
-
-  </style>
-  <script>
-    function toggleLanguage(lang) {
-      const deElements = document.querySelectorAll('.de');
-      const enElements = document.querySelectorAll('.en');
-      if(lang==='de'){ deElements.forEach(e=>e.classList.remove('hidden')); enElements.forEach(e=>e.classList.add('hidden')); }
-      else{ deElements.forEach(e=>e.classList.add('hidden')); enElements.forEach(e=>e.classList.remove('hidden')); }
+    :root { --ink:#102f3b; --muted:#60777b; --sea:#176b70; --sea-dark:#0d424b; --foam:#f4f6f2; --line:#dce5df; --white:#fff; --sand:#e9d6b8; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--foam); font-family:Arial,Helvetica,sans-serif; line-height:1.6; }
+    a { color:inherit; }
+    .topbar { position:absolute; z-index:5; top:0; left:0; width:100%; padding:22px clamp(20px,6vw,88px); display:flex; align-items:center; justify-content:space-between; color:white; }
+    .brand { color:inherit; text-decoration:none; font-weight:800; letter-spacing:.04em; font-size:15px; }
+    .brand small { display:block; font-size:10px; font-weight:500; letter-spacing:.19em; opacity:.76; text-transform:uppercase; }
+    .nav { display:flex; gap:clamp(15px,2.5vw,34px); align-items:center; }
+    .nav a { text-decoration:none; font-size:13px; font-weight:700; }
+    .nav a:hover { color:#b7ddd2; }
+    .language { display:flex; gap:5px; margin-left:8px; }
+    .language button { border:1px solid rgba(255,255,255,.55); background:transparent; border-radius:30px; color:white; cursor:pointer; padding:6px 9px; font-size:11px; }
+    .language button[aria-pressed="true"] { background:white; color:var(--sea-dark); }
+    .hero { min-height:690px; height:min(90vh,850px); position:relative; display:flex; align-items:center; color:white; overflow:hidden; background:var(--sea-dark); }
+    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(5,34,41,.78),rgba(5,34,41,.29) 70%),linear-gradient(0deg,rgba(5,34,41,.36),transparent 45%),url('assets/images/FreedivingBlueWater.jpg') center 48%/cover; }
+    .hero-content { position:relative; width:min(1120px,88%); margin:58px auto 0; }
+    .eyebrow { font-size:11px; letter-spacing:.22em; font-weight:700; text-transform:uppercase; color:#b6dacf; }
+    h1 { max-width:760px; margin:20px 0 18px; font-family:Georgia,'Times New Roman',serif; font-size:clamp(48px,8vw,96px); line-height:.98; font-weight:500; letter-spacing:-.045em; }
+    .hero p { max-width:530px; margin:0; font-size:clamp(16px,2vw,19px); color:rgba(255,255,255,.86); }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+    .button { min-height:48px; padding:12px 20px; border-radius:3px; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; font-size:13px; font-weight:700; transition:transform .2s,background .2s; }
+    .button:hover { transform:translateY(-2px); }
+    .button.primary { background:#d4e6d9; color:#123f46; }
+    .button.secondary { color:white; border:1px solid rgba(255,255,255,.55); }
+    .hero-note { position:absolute; bottom:30px; right:6vw; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.75); }
+    main { overflow:hidden; }
+    .intro { max-width:1120px; margin:auto; padding:100px 24px 83px; display:grid; grid-template-columns:1fr 1.1fr; gap:10%; align-items:start; }
+    .intro h2,.section-heading h2 { margin:12px 0; font:500 clamp(34px,4.2vw,54px)/1.08 Georgia,'Times New Roman',serif; letter-spacing:-.035em; }
+    .intro p { margin:6px 0 0; color:var(--muted); font-size:16px; }
+    .kicker { color:var(--sea); font-size:10px; text-transform:uppercase; letter-spacing:.2em; font-weight:800; }
+    .programs { background:#e9efea; padding:78px 24px 100px; }
+    .section-inner { width:min(1120px,100%); margin:auto; }
+    .section-heading { max-width:640px; margin-bottom:36px; }
+    .section-heading p { color:var(--muted); margin:10px 0 0; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:var(--white); min-height:310px; padding:29px 27px 26px; display:flex; flex-direction:column; border:1px solid rgba(16,47,59,.06); }
+    .card-number { color:var(--sea); font-size:11px; letter-spacing:.14em; font-weight:800; }
+    .card h3 { font:500 27px/1.15 Georgia,'Times New Roman',serif; margin:34px 0 12px; }
+    .card p { color:var(--muted); font-size:14px; margin:0 0 24px; }
+    .text-link { color:var(--sea); margin-top:auto; text-decoration:none; font-size:12px; font-weight:800; }
+    .text-link span { margin-left:7px; transition:margin .2s; }
+    .text-link:hover span { margin-left:12px; }
+    .approach { padding:100px 24px; background:var(--sea-dark); color:white; }
+    .approach-grid { width:min(1120px,100%); margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:12%; align-items:center; }
+    .approach h2 { font:500 clamp(36px,5vw,58px)/1.05 Georgia,'Times New Roman',serif; letter-spacing:-.035em; margin:16px 0; }
+    .approach p { max-width:470px; color:rgba(255,255,255,.75); }
+    .principles { border-top:1px solid rgba(255,255,255,.25); }
+    .principle { padding:17px 0; border-bottom:1px solid rgba(255,255,255,.25); display:flex; justify-content:space-between; gap:18px; font-size:14px; }
+    .principle span:first-child { color:#b6dacf; }
+    .contact { width:min(1120px,100%); margin:auto; padding:80px 24px; display:flex; align-items:center; justify-content:space-between; gap:30px; }
+    .contact h2 { font:500 clamp(34px,4.5vw,52px)/1.08 Georgia,'Times New Roman',serif; margin:10px 0; }
+    .contact p { color:var(--muted); margin:0; }
+    .contact .button { background:var(--sea); color:white; white-space:nowrap; }
+    footer { padding:22px 24px; color:#d4e4de; background:#092f38; font-size:11px; }
+    .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; gap:15px; }
+    .hidden { display:none !important; }
+    @media (max-width:760px) {
+      .topbar { padding:17px 20px; align-items:flex-start; }
+      .nav { gap:12px; flex-wrap:wrap; justify-content:flex-end; max-width:70%; }
+      .nav > a { font-size:11px; }
+      .nav > a:nth-child(3),.nav > a:nth-child(4) { display:none; }
+      .language { margin-left:0; }
+      .hero { min-height:660px; height:84vh; }
+      .hero-content { width:calc(100% - 42px); margin-top:55px; }
+      .hero-note { right:21px; bottom:20px; }
+      .intro,.approach-grid { grid-template-columns:1fr; gap:25px; }
+      .intro { padding-top:72px; padding-bottom:68px; }
+      .programs,.approach { padding-top:70px; padding-bottom:74px; }
+      .cards { grid-template-columns:1fr; }
+      .card { min-height:245px; }
+      .card h3 { margin-top:24px; }
+      .contact { align-items:flex-start; flex-direction:column; padding-top:65px; padding-bottom:65px; }
+      .footer-inner { flex-direction:column; }
     }
-    
-  </script>
-  <script>
-let slideIndex = 0;
-const slides = document.getElementsByClassName("hero-slide");
-
-function showSlide(n){
-  slides[slideIndex].classList.remove("active");
-  slideIndex = (n + slides.length) % slides.length;
-  slides[slideIndex].classList.add("active");
-}
-
-function changeSlide(n){ showSlide(slideIndex + n); }
-function setSlide(n){ showSlide(n); }
-
-setInterval(()=>changeSlide(1),8000);
-</script>
-
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+  </style>
 </head>
 <body>
-
-<header>
-  <div class="hero-slide active" style="background-image:
-      linear-gradient(rgba(11,60,93,0.75), rgba(11,60,93,0.75)),
-      url('assets/images/freediving.jpg');">
-    <h1>DiveDoc Bluewater Academy</h1>
-    <p class="de">Freitauchen — Ausbildung entlang der Leine mit Fokus auf Technik und Sicherheit</p>
-    <p class="en hidden">Freediving — Line training focused on technique and safety</p>
-  </div>
-
-  <div class="hero-slide" style="background-image:
-      linear-gradient(rgba(11,60,93,0.75), rgba(11,60,93,0.75)),
-      url('assets/images/scuba.jpg');">
-    <h1>DiveDoc Bluewater Academy</h1>
-    <p class="de">Gerätetauchen — Tieftauchen, Navigation und Gruppenführung</p>
-    <p class="en hidden">Advanced Scuba — Deep diving, navigation, and leadership</p>
-  </div>
-
-  <div class="hero-slide" style="background-image:
-      linear-gradient(rgba(11,60,93,0.75), rgba(11,60,93,0.75)),
-      url('assets/images/sailing.jpg');">
-    <h1>DiveDoc Bluewater Academy</h1>
-    <p class="de">Hochseesegeln — Offshore-Training auf privater Yacht</p>
-    <p class="en hidden">Bluewater Sailing — Offshore training on a private yacht</p>
-  </div>
-
-  <button class="arrow left" onclick="changeSlide(-1)">❮</button>
-  <button class="arrow right" onclick="changeSlide(1)">❯</button>
-
-  <div class="dots">
-    <span onclick="setSlide(0)"></span>
-    <span onclick="setSlide(1)"></span>
-    <span onclick="setSlide(2)"></span>
-  </div>
-
-  <span class="language-toggle" onclick="toggleLanguage('de')">DE </span> |
-  <span class="language-toggle" onclick="toggleLanguage('en')">EN</span>
-</header>
-
-
-<nav>
-  <a href="index.html" class="de">Home</a>
-  <a href="index.html" class="en hidden">Home</a>
-
-  <a href="freediving.html" class="de">Freitauchen - Apnoe</a>
-  <a href="freediving.html" class="en hidden">Freediving</a>
-
-  <a href="scuba.html" class="de">Gerätetauchen</a>
-  <a href="scuba.html" class="en hidden">Advanced Scuba</a>
-
-  <a href="sailing.html" class="de">Hochseesegeln</a>
-  <a href="sailing.html" class="en hidden">Bluewater Sailing</a>
-
-  <a href="about.html" class="de">Über uns</a>
-  <a href="about.html" class="en hidden">About</a>
-
-  <a href="contact.html" class="de">Kontakt</a>
-  <a href="contact.html" class="en hidden">Contact</a>
-</nav>
-
-<div class="container">
-
-  <h2 class="de">Willkommen</h2>
-  <h2 class="en hidden">Welcome</h2>
-
-  <p class="de">Praxisnahe Ausbildung im Freitauchen, fortgeschrittenen Gerätetauchen und Hochseesegeln im Mittelmeer — mit Blick auf zukünftige Atlantik- und Karibikpassagen.</p>
-  <p class="en hidden">Hands-on training in freediving, advanced scuba, and offshore sailing in the Mediterranean — preparing for future Atlantic and Caribbean operations.</p>
-
-  <div class="cards">
-    <div class="card">
-      <h3 class="de">Freitauchen</h3>
-      <h3 class="en hidden">Freediving</h3>
-      <p class="de">SSI (Advanced) Freediver — Grundlagen, Atemtechniken und Druckausgleich, Sicherheit sowie effiziente Bewegung unter Wasser.</p>
-      <p class="en hidden">SSI Freediver to Advanced — breathing and equalization techniques, safety, as well as efficient underwater movement.</p>
-      <a class="btn" href="freediving.html">Mehr erfahren / Learn more</a>
+  <header class="hero" id="top">
+    <div class="topbar">
+      <a class="brand" href="#top">DIVEDOC<small>Bluewater Academy</small></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#programs"><span class="de">Training</span><span class="en hidden">Training</span></a>
+        <a href="#about"><span class="de">Über uns</span><span class="en hidden">About</span></a>
+        <a href="freediving.html"><span class="de">Freitauchen</span><span class="en hidden">Freediving</span></a>
+        <a href="#contact"><span class="de">Kontakt</span><span class="en hidden">Contact</span></a>
+        <div class="language" aria-label="Language">
+          <button type="button" onclick="toggleLanguage('de')" aria-pressed="true">DE</button>
+          <button type="button" onclick="toggleLanguage('en')" aria-pressed="false">EN</button>
+        </div>
+      </nav>
     </div>
-
-    <div class="card">
-      <h3 class="de">Gerätetauchen</h3>
-      <h3 class="en hidden">Advanced Scuba</h3>
-      <p class="de">Tieftauchen, Navigation und Gruppenführung für engagierte Taucher.</p>
-      <p class="en hidden">Deep diving, navigation, and group leadership for dedicated divers.</p>
-      <a class="btn" href="scuba.html">
-        <span class="de">Mehr erfahren</span>
-        <span class="en hidden">Learn more</span>
-      </a>
+    <div class="hero-content">
+      <div class="eyebrow de">Training für über und unter der Oberfläche</div>
+      <div class="eyebrow en hidden">Training above and below the surface</div>
+      <h1 class="de">Finde deinen<br>Platz im Blau.</h1>
+      <h1 class="en hidden">Find your place<br>in the blue.</h1>
+      <p class="de">Persönliches Training in Apnoe, Gerätetauchen und Blauwassersegeln. Lerne mit Ruhe, Klarheit und Respekt fürs Meer.</p>
+      <p class="en hidden">Personal training in freediving, scuba and bluewater sailing. Learn with calm, confidence and respect for the sea.</p>
+      <div class="actions">
+        <a class="button primary" href="#programs"><span class="de">Trainings entdecken</span><span class="en hidden">Explore training</span></a>
+        <a class="button secondary" href="#contact"><span class="de">Gespräch vereinbaren</span><span class="en hidden">Get in touch</span></a>
+      </div>
     </div>
+    <div class="hero-note">Mediterranean · Sea · Skills</div>
+  </header>
 
-    <div class="card">
-      <h3 class="de">Hochseesegeln</h3>
-      <h3 class="en hidden">Bluewater Sailing</h3>
-      <p class="de">Offshore-Training auf privater Yacht — Navigation, Wachsysteme und Sicherheit auf See.</p>
-      <p class="en hidden">Offshore training on a private yacht — navigation, watch systems, and safety at sea.</p>
-      <a class="btn" href="sailing.html">Mehr erfahren / Learn more</a>
-    </div>
-  </div>
-</div>
+  <main>
+    <section class="intro" id="about">
+      <div>
+        <div class="kicker de">Bluewater Academy</div><div class="kicker en hidden">Bluewater Academy</div>
+        <h2 class="de">Weniger Hektik.<br>Mehr Wassergefühl.</h2>
+        <h2 class="en hidden">Less rush.<br>More ocean sense.</h2>
+      </div>
+      <div>
+        <p class="de">Wir bringen dich Schritt für Schritt weiter – mit kleinen Gruppen, persönlicher Betreuung und Training, das sich an deinen Zielen orientiert. Im Mittelmeer schaffen wir die Grundlage für sichere Abenteuer unter und über Wasser.</p>
+        <p class="en hidden">We help you progress one step at a time, with small groups, personal coaching and training shaped around your goals. In the Mediterranean, build the skills for confident adventures above and below the water.</p>
+      </div>
+    </section>
 
-<footer>
-  <p class="de">© 2026 DiveDoc Bluewater Academy</p>
-  <p class="en hidden">© 2026 DiveDoc Bluewater Academy</p>
-</footer>
+    <section class="programs" id="programs">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div class="kicker de">Finde dein Element</div><div class="kicker en hidden">Find your element</div>
+          <h2 class="de">Drei Wege aufs Wasser.</h2><h2 class="en hidden">Three ways into the blue.</h2>
+          <p class="de">Ob du zum ersten Mal abtauchst oder schon den nächsten Schritt planst – wir trainieren mit dir auf Augenhöhe.</p>
+          <p class="en hidden">Whether you are taking your first breath underwater or planning your next step, we train with you at your pace.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-number">01 / APNOE</div>
+            <h3 class="de">Freitauchen</h3><h3 class="en hidden">Freediving</h3>
+            <p class="de">Atmung, Entspannung und Sicherheit: Entdecke die Unterwasserwelt mit nur einem Atemzug.</p>
+            <p class="en hidden">Breathing, relaxation and safety: discover the underwater world on a single breath.</p>
+            <a class="text-link" href="freediving.html"><span class="de">Zum Freitauchtraining</span><span class="en hidden">Explore freediving</span><span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card-number">02 / SCUBA</div>
+            <h3 class="de">Gerätetauchen</h3><h3 class="en hidden">Scuba diving</h3>
+            <p class="de">Baue deine Fähigkeiten in Tarierung, Navigation und Tieftauchen gezielt aus.</p>
+            <p class="en hidden">Build confidence in buoyancy, navigation and deep diving with focused skills training.</p>
+            <a class="text-link" href="#contact"><span class="de">Kurs anfragen</span><span class="en hidden">Ask about a course</span><span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <div class="card-number">03 / OFFSHORE</div>
+            <h3 class="de">Blauwassersegeln</h3><h3 class="en hidden">Bluewater sailing</h3>
+            <p class="de">Lerne Navigation, Wachsysteme und Sicherheit für längere Törns auf See.</p>
+            <p class="en hidden">Learn navigation, watch systems and seamanship for longer passages offshore.</p>
+            <a class="text-link" href="#contact"><span class="de">Mehr erfahren</span><span class="en hidden">Find out more</span><span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <section class="approach">
+      <div class="approach-grid">
+        <div>
+          <div class="eyebrow de">So trainieren wir</div><div class="eyebrow en hidden">Our approach</div>
+          <h2 class="de">Sicher lernen.<br>Frei bewegen.</h2><h2 class="en hidden">Learn safely.<br>Move freely.</h2>
+          <p class="de">Gute Ausbildung beginnt mit Vertrauen. Wir nehmen uns Zeit für saubere Grundlagen, klare Abläufe und die Freude am Meer.</p>
+          <p class="en hidden">Good training starts with trust. We take time for strong foundations, clear routines and the simple joy of being at sea.</p>
+        </div>
+        <div class="principles">
+          <div class="principle"><span>01</span><span class="de">Kleine Gruppen, persönliche Betreuung</span><span class="en hidden">Small groups, personal coaching</span></div>
+          <div class="principle"><span>02</span><span class="de">Praxisnah und in deinem Tempo</span><span class="en hidden">Practical, at your pace</span></div>
+          <div class="principle"><span>03</span><span class="de">Sicherheit als selbstverständliche Grundlage</span><span class="en hidden">Safety as the foundation of every session</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div>
+        <div class="kicker de">Dein nächster Schritt</div><div class="kicker en hidden">Your next step</div>
+        <h2 class="de">Lust aufs Wasser?</h2><h2 class="en hidden">Ready for the water?</h2>
+        <p class="de">Erzähl uns, was du lernen möchtest. Wir finden das passende Training.</p>
+        <p class="en hidden">Tell us what you would like to learn. We will help you find the right training.</p>
+      </div>
+      <a class="button" href="freediving.html"><span class="de">Training anfragen&nbsp; →</span><span class="en hidden">Ask about training&nbsp; →</span></a>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><span>© 2026 DiveDoc Bluewater Academy</span><span>Training for the blue</span></div></footer>
+  <script>
+    function toggleLanguage(lang) {
+      const english = lang === 'en';
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.de').forEach(el => el.classList.toggle('hidden', english));
+      document.querySelectorAll('.en').forEach(el => el.classList.toggle('hidden', !english));
+      document.querySelectorAll('.language button').forEach((button, index) => button.setAttribute('aria-pressed', String(index === (english ? 1 : 0))));
+    }
+  </script>
 </body>
 </html>
