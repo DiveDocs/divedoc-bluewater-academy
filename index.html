@@ -106,11 +106,6 @@
       .topbar { padding:17px 20px; align-items:flex-start; }
       .nav { gap:10px 12px; flex-wrap:wrap; justify-content:flex-end; }
       .nav > a { font-size:11px; }
-      .hero { min-height:660px; height:84vh; }
-      .hero::before { background:linear-gradient(0deg,rgba(5,34,41,.72),transparent 64%),url('assets/images/bluewater-hero.jpg') 59% center/cover no-repeat; }
-      .hero-content { width:calc(100% - 42px); margin:250px auto 0; }
-      .hero h1 { font-size:clamp(28px,8vw,36px); }
-      .hero-note { right:21px; bottom:20px; }
       .intro,.approach-grid { grid-template-columns:1fr; gap:25px; }
       .profile-card { grid-template-columns:88px 1fr; gap:18px; }
       .profile-photo { width:88px; }
@@ -119,6 +114,14 @@
       .cards { grid-template-columns:1fr; }
       .contact { align-items:flex-start; flex-direction:column; padding-top:65px; padding-bottom:65px; }
       .footer-inner { flex-direction:column; }
+    }
+    @media (max-width:760px), (max-width:1024px) and (orientation:portrait) {
+      .hero { min-height:0; height:auto; flex-direction:column; align-items:stretch; }
+      .hero .topbar { position:static; order:-1; }
+      .hero::before { position:static; width:100%; aspect-ratio:1672 / 941; background:url('assets/images/bluewater-hero.jpg') center/contain no-repeat; }
+      .hero-content { width:auto; margin:0 clamp(21px,6vw,60px) 24px; }
+      .hero h1 { font-size:clamp(28px,8vw,36px); }
+      .hero-note { position:static; align-self:flex-end; margin:0 21px 20px; }
     }
     @media (max-width:480px) {
       body { padding-top:86px; }
