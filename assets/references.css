@@ -1,0 +1,64 @@
+.references {
+  max-width: 1120px;
+  margin: auto;
+  padding: 64px 24px;
+  scroll-margin-top: 76px;
+}
+
+.reference-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+}
+
+.reference-heading h2 {
+  margin: 0;
+  font: 500 clamp(34px, 4vw, 52px)/1.1 Georgia, serif;
+}
+
+.reference-source {
+  margin: 0;
+  color: #526b70;
+  font-size: .875rem;
+}
+
+.reference-source a {
+  color: #176b70;
+  text-decoration: underline;
+}
+
+.reference-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 18px;
+}
+
+.reference-card {
+  background: white;
+  border: 1px solid #dce5df;
+  padding: 24px;
+}
+
+.reference-card blockquote { margin: 12px 0; white-space: pre-wrap; }
+.reference-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+
+.reference-toggle {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #176b70;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.reference-rating { color: #176b70; }
+.reference-meta { color: #526b70; font-size: .875rem; }
