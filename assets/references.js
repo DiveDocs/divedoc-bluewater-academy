@@ -3,7 +3,7 @@ const referenceSection = document.querySelector('#references');
 async function loadReferences() {
   const status = referenceSection.querySelectorAll('[data-reference-status]');
   try {
-    const response = await fetch('assets/references.json');
+    const response = await fetch('assets/references.json?v=2');
     if (!response.ok) throw new Error('Unable to load references');
     const entries = await response.json();
     const category = referenceSection.dataset.category;
