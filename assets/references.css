@@ -29,6 +29,28 @@
   text-decoration: underline;
 }
 
+.reference-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.reference-filters button {
+  padding: 8px 14px;
+  border: 1px solid #176b70;
+  border-radius: 999px;
+  background: white;
+  color: #176b70;
+  font: inherit;
+  cursor: pointer;
+}
+
+.reference-filters button[aria-pressed="true"] {
+  background: #176b70;
+  color: white;
+}
+
 .reference-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));

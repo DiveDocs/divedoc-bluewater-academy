@@ -8,6 +8,7 @@ async function loadReferences() {
     const entries = await response.json();
     const category = referenceSection.dataset.category;
     const list = referenceSection.querySelector('.reference-list');
+    const cards = [];
     const previewObserver = new ResizeObserver(entries => {
       for (const { target: quote } of entries) {
         const button = quote.nextElementSibling;
@@ -72,10 +73,26 @@ async function loadReferences() {
       meta.append(entry.name + ' · ', date);
       card.append(rating, quote, button, meta);
       list.append(card);
+      cards.push({ card, type: entry.type });
       previewObserver.observe(quote);
     }
 
-    if (list.children.length) status.forEach(message => { message.hidden = true; });
+    if (cards.length) status.forEach(message => { message.hidden = true; });
+
+    const filters = referenceSection.querySelectorAll('[data-reference-filter]');
+    for (const filter of filters) {
+      filter.addEventListener('click', () => {
+        const selected = filter.dataset.referenceFilter;
+        filters.forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
+        let visibleCount = 0;
+        for (const { card, type } of cards) {
+          card.hidden = selected !== 'all' && selected !== type;
+          if (!card.hidden) visibleCount++;
+        }
+        status.forEach(message => { message.hidden = visibleCount > 0; });
+      });
+    }
+    if (filters.length) filters[0].parentElement.hidden = false;
   } catch {
     status[0].textContent = 'Kundenstimmen konnten nicht geladen werden.';
     status[1].textContent = 'Customer testimonials could not be loaded.';

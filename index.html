@@ -322,9 +322,16 @@
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Bluewater+Academy%2C+Tassilostra%C3%9Fe+30%2C+82131+Gauting">Bluewater Academy, Gauting</a>
         </p>
       </div>
+      <div class="reference-filters" role="group" aria-labelledby="reference-filter-label" hidden>
+        <span id="reference-filter-label" hidden><span class="de">Referenzen filtern</span><span class="en hidden">Filter references</span></span>
+        <button type="button" data-reference-filter="all" aria-pressed="true" aria-controls="reference-results"><span class="de">Alle Referenzen</span><span class="en hidden">All references</span></button>
+        <button type="button" data-reference-filter="freediving" aria-pressed="false" aria-controls="reference-results"><span class="de">Freitauchen</span><span class="en hidden">Freediving</span></button>
+        <button type="button" data-reference-filter="scuba" aria-pressed="false" aria-controls="reference-results"><span class="de">Gerätetauchen</span><span class="en hidden">Scuba</span></button>
+        <button type="button" data-reference-filter="sailing" aria-pressed="false" aria-controls="reference-results"><span class="de">Segeln</span><span class="en hidden">Sailing</span></button>
+      </div>
       <p class="de" data-reference-status>Noch keine Kundenstimmen veröffentlicht.</p>
       <p class="en hidden" data-reference-status>No customer testimonials published yet.</p>
-      <div class="reference-list"></div>
+      <div class="reference-list" id="reference-results"></div>
     </section>
   </main>
 
